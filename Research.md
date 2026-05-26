@@ -82,8 +82,25 @@ https://arxiv.org/pdf/1802.04240
 *Split delivery*: completing one customer’s order from different warehouses or on different dates. 
 *Markov Decision Process*: depends on Markov Property. framework to make decisions in uncertainty. decisions like what should be next action, is action good or bad, what happens after action? Represented by a tuple containing states (s) actions, transition probabilities, rewards and discount factor. 
 *Markov's Property*:future state depends only on the current state and action, not on past sequence of states that preceded it. Mathematically, the current state contains all information necessary to make an optimal decision
-*Summary*: Used MDP, instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
-*Pointer Network*: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention)
+*Summary*: Used MDP, and RNN instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
+*long summary*: problem with pointer network is that it assumes static system. So they used Recurrent neural network decoder with attention mechanism. At each time step, the static element's embeddings ae fed into the RNN. Output of RNN decoder and dynamic embeddings are fed into attention mech. This gives feasible destinations for next decision point. 
+
+Didnt undertsand this bit:
+		he proposed framework is appealing since we utilize a self-driven learning procedure that only
+		requires the reward calculation based on the generated outputs; as long as we can observe the reward
+		and verify the feasibility of a generated sequence, we can learn the desired meta-algorithm. For
+		instance, if one does not know how to solve the VRP but can compute the cost of a given solution,
+		then one can provide the signal required for solving the problem using our method. Unlike most
+		classical heuristic methods, it is robust to problem changes, meaning that when the inputs change
+		in any way, it can automatically adapt the solution. Using classical heuristics for VRP, the entire
+		distance matrix must be recalculated and the system must be re-optimized from scratch, which is
+		often impractical, especially if the problem size is large. In contrast, our proposed framework does
+		not require an explicit distance matrix, and only one feed-forward pass of the network will update the
+		routes based on the new data.
+
+*Pointer Network*: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention). 
+*Combinatorial Optimization Problems*-finding the best possible solution from a finite or countable set of discrete options.
+
 
 **Source for Attention info**: https://www.geeksforgeeks.org/artificial-intelligence/ml-attention-mechanism/ https://www.youtube.com/watch?v=eMlx5fFNoYc
 Attention: Allows model to focus on more important data by assigning different weights to different elements.  Used in models like Transofrmers and BERT. Helps understand context. 
