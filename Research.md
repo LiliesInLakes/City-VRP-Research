@@ -80,12 +80,13 @@ In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE
 	Split delivery: completing one customer’s order from different warehouses or on different dates. Markov Decision Process Summary: instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
 	Pointer Network: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention)
 
-Source for Attention info: https://www.geeksforgeeks.org/artificial-intelligence/ml-attention-mechanism/
-Attention: Allows model to focus on more important data by assigning different weights to different elements.  Used in models like Transofrmers and BERT. 
+Source for Attention info: https://www.geeksforgeeks.org/artificial-intelligence/ml-attention-mechanism/ https://www.youtube.com/watch?v=eMlx5fFNoYc
+Attention: Allows model to focus on more important data by assigning different weights to different elements.  Used in models like Transofrmers and BERT. Helps understand context. 
 Self attention: Enables each input element to attend to other aspects in the same sequence.
 Soft Attention: Differentiable mechanism using softmax and is widely used in NLP and transformers.
 So bascially in attention, input is encoded to generate hidden states (vectors). 
-
+DOUBTS:  TRADITIONAL POINTER NETWORK, POONTER GENERATIR (NLP)
+vecotr= embedding
 
 gemini prompt:
 
