@@ -77,7 +77,11 @@ In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE
 
 ##Reinforcement Learning for Solving the Vehicle Routing Problem (Nazari et al., 2018).https://arxiv.org/pdf/1802.04240
 	policy gradient algorithm to optimize its parameters
-	Split delivery: completing one customer’s order from different warehouses or on different dates. Markov Decision Process Summary: instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
+
+	Split delivery: completing one customer’s order from different warehouses or on different dates. 
+	Markov Decision Process: depends on Markov Property. framework to make decisions in uncertainty. decisions like what should be next action, is action good or bad, what happens after action? Represented by a tuple containing states (s) actions, transition probabilities, rewards and discount factor. 
+	Markov's Property:future state depends only on the current state and action, not on past sequence of states that preceded it. Mathematically, the current state contains all information necessary to make an optimal decision
+	Summary: Used MDP, instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
 	Pointer Network: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention)
 
 Source for Attention info: https://www.geeksforgeeks.org/artificial-intelligence/ml-attention-mechanism/ https://www.youtube.com/watch?v=eMlx5fFNoYc
@@ -87,6 +91,10 @@ Soft Attention: Differentiable mechanism using softmax and is widely used in NLP
 So bascially in attention, input is encoded to generate hidden states (vectors). 
 DOUBTS:  TRADITIONAL POINTER NETWORK, POONTER GENERATIR (NLP)
 vecotr= embedding
+
+##Enhanced vehicle routing for medical waste management via hybrid deep reinforcement learning and optimization algorithms* (Khallaf et al., 2025)
+	for transporting medical waste. So we ave strict volume and weight restrictions. 
+	Traditional Deep RL is good to compute short distances. 
 
 gemini prompt:
 
