@@ -73,7 +73,93 @@ VNS: it is a framework that escapes local solutions and finds global minima.
 WHAT IS SUBTOUR ELIMINATION? MATHS PART IN Z3, SIMMULATING ANNEALING vs VNS
 Similar problems:
 permutation-based local search operators, perturbation mechanism (source : Variable Neighborhood Search for the Electric Vehicle Routing Problem
-In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE OR TOOLS, email routing also has split deliveryGOOGLE OR TOOLhttps://developers.google.com/optimization/routing/vrpPAPERS::
-Reinforcement Learning for Solving the Vehicle Routing Problem (Nazari et al., 2018).https://arxiv.org/pdf/1802.04240
-policy gradient algorithm to optimize its parameters
-Split delivery: completing one customer’s order from different warehouses or on different dates. Markov Decision Processsummary: instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
+In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE OR TOOLS, email routing also has split deliveryGOOGLE OR TOOLS :https://developers.google.com/optimization/routing/vrpPAPERS::
+
+##Reinforcement Learning for Solving the Vehicle Routing Problem (Nazari et al., 2018).https://arxiv.org/pdf/1802.04240
+	policy gradient algorithm to optimize its parameters
+	Split delivery: completing one customer’s order from different warehouses or on different dates. Markov Decision Process Summary: instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
+	Pointer Network: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention)
+
+Source for Attention info: https://www.geeksforgeeks.org/artificial-intelligence/ml-attention-mechanism/
+Attention: Allows model to focus on more important data by assigning different weights to different elements.  Used in models like Transofrmers and BERT. 
+Self attention: Enables each input element to attend to other aspects in the same sequence.
+Soft Attention: Differentiable mechanism using softmax and is widely used in NLP and transformers.
+So bascially in attention, input is encoded to generate hidden states (vectors). 
+
+
+gemini prompt:
+
+
+
+### 📄 Paper 1: The Foundational Policy Gradient Approach
+
+* **Title:** *Reinforcement Learning for Solving the Vehicle Routing Problem* (Nazari et al., 2018).
+* **Summary:** This is a seminal paper that adapted early neural combinatorial optimization frameworks to handle the dynamic constraints of CVRP. Instead of using a standard static sequence encoder (like Pointer Networks), the authors proposed an architecture that separates **static features** (e.g., customer coordinates) from **dynamic features** (e.g., customer demands that drop to zero once visited, and the fluctuating remaining capacity of the vehicle). They trained a single policy model using a policy gradient algorithm (Reinforcement) that constructs routes sequentially in real time. It successfully outperformed classical heuristics like Google's OR-Tools on medium-sized CVRP instances.
+* **Cited by:** 1,979+
+
+### 📄 Paper 2: The Deep Q-Network Hybrid Approach
+
+* **Title:** *Enhanced vehicle routing for medical waste management via hybrid deep reinforcement learning and optimization algorithms* (Khallaf et al., 2025).
+* **Summary:** This paper tackles a real-world variation called the Closed Capacitated Vehicle Routing Problem (CCVRP), specifically for transporting hazardous medical waste. The authors noticed that traditional DRL agents often struggle with under-utilizing vehicle capacity in highly irregular environments. To fix this, they introduced a hybrid framework combining a **Deep Q-Network (DQN)** with **Fractional Knapsack dynamic programming**. While the DQN handles the spatial routing decisions, the knapsack optimizer maximizes the vehicle’s 3-ton capacity utilization, achieving up to 100% capacity efficiency and reducing the overall fleet size by up to 42%.
+* **Cited by:** 14
+
+### 📄 Paper 3: The Quantum Transformer Approach
+
+* **Title:** *Quantum Reinforcement Learning with Transformers for the Capacitated Vehicle Routing Problem* (Andrés, 2026).
+* **Summary:** Representing the cutting edge of modern architectures, this paper introduces **Quantum-enhanced RL** to solve multi-vehicle CVRP. The author implements an Advantage Actor-Critic (A2C) agent utilizing **Transformer architectures** with self- and cross-attention mechanisms to map out the intricate relationships between vehicles, clients, and depots. The study compares classical, full-quantum, and hybrid models. The findings reveal that the hybrid quantum-classical model generates highly robust route organization, cutting down on route overlap and outperforming purely classical baselines.
+
+---
+
+## 2. Problems Similar to VRP with Limited Battery, Capacity, and Fuel
+
+When you add constraints like limited energy (battery/fuel) and carrying capacity to vehicle routing, the math changes completely. Vehicles can no longer complete an entire route on a single charge or single cargo load; they must plan detour stops to "replenish" their resources.
+
+The most prominent variations of these problems in operations research include:
+
+### 🔋 The Electric Vehicle Routing Problem (EVRP)
+
+* **The Core Concept:** Vehicles are powered by electric batteries with a limited driving range. As the vehicle travels, battery charge decreases as a function of distance, load weight, or terrain.
+* **The Challenge:** The optimization must not only choose which customer to visit next but also decide *when* and *where* to visit mid-route **Charging Stations (CS)** to avoid draining the battery.
+* **RL Application:** Researchers widely use DRL here because charging is highly complex—agents must calculate the non-linear charging time curves (charging a battery from 80% to 100% takes much longer than 10% to 30%) alongside time-window constraints (Lin et al., 2022).
+
+### 🚛 The Capacitated Electric Vehicle Routing Problem (CEVRP)
+
+* **The Core Concept:** A direct mashup of your exact constraints. Vehicles have **both** a strict payload capacity limit (weight/volume of goods) and a strict battery range limit (Aslan Yıldız et al., 2025).
+* **The Challenge:** The vehicle faces two distinct "empty" triggers. If it runs out of goods, it *must* return to the Central Depot. If it runs out of battery, it *must* route to a Recharging Station. Balancing these two separate replenishment cycles drastically restricts the viable solution space.
+
+### ⛽ The Green Vehicle Routing Problem (GVRP)
+
+* **The Core Concept:** Originally formulated for alternative-fuel vehicles (like LNG, hydrogen, or early limited-range biofuels) that suffer from limited fueling infrastructure.
+* **The Challenge:** Similar to EVRP, the vehicle has a limited fuel tank capacity and must visit specialized Alternative Fueling Stations (AFS). However, unlike EVs (which experience long, variable charging durations), refueling a tank is usually treated as a flat, constant service time, shifting the mathematical focus heavily onto distance mapping over time tracking.
+
+### ❄️ Low-Carbon Heterogeneous Multi-Compartment VRP (LC-HMCVRP)
+
+* **The Core Concept:** Often found in modern cold-chain logistics (like grocery or medicine delivery) where a single truck carries a mix of goods requiring different environments (e.g., frozen, chilled, ambient).
+* **The Challenge:** Capacity is restricted by individual, insulated compartments inside the truck. Furthermore, fuel/energy consumption is non-linear—it drastically increases depending on the heavy weight of the cargo and the extra fuel required to power the refrigeration units (Hu, 2025).
+
+---
+
+## References
+
+* Aslan Yıldız, Ö., Sarıçiçek, İ., & Yazıcı, A. (2025). A Reinforcement Learning-Based Solution for the Capacitated Electric Vehicle Routing Problem from the Last-Mile Delivery Perspective. *Applied Sciences*, *15*(3), 1068. [https://doi.org/10.3390/app15031068](https://www.google.com/search?q=https://doi.org/10.3390/app15031068)
+* *Cited by: 20*
+
+
+* Andrés, E. (2026). Quantum Reinforcement Learning with Transformers for the Capacitated Vehicle Routing Problem. *arXiv preprint arXiv:2602.05920*.
+* *Cited by: 0*
+
+
+* Hu, J. (2025). A Deep Reinforcement-Learning-Based Route Optimization Model for Multi-Compartment Cold Chain Distribution. *Mathematics*, *13*(13), 2039.
+* *Cited by: 7*
+
+
+* Khallaf, N., Abd-El Rouf, O., Algarni, A. D., Hadhoud, M., & Kafafy, A. (2025). Enhanced vehicle routing for medical waste management via hybrid deep reinforcement learning and optimization algorithms. *Frontiers in Artificial Intelligence*, *8*, Article 1496653. [https://doi.org/10.3389/frai.2025.1496653]()
+* *Cited by: 14*
+
+
+* Lin, B., Ghaddar, B., & Nathwani, J. (2022). Deep Reinforcement Learning for the Electric Vehicle Routing Problem With Time Windows. *IEEE Transactions on Intelligent Transportation Systems*, *23*(11), 11528-11538. [https://doi.org/10.1109/tits.2021.3105232]()
+* *Cited by: 258*
+
+
+* Nazari, M. R., Oroojlooy, A., Snyder, L. V., & Takáč, M. (2018). Reinforcement Learning for Solving the Vehicle Routing Problem. *Advances in Neural Information Processing Systems (NeurIPS 2018)*, 31.
+* *Cited by: 1979*
