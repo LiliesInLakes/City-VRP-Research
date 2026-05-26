@@ -82,9 +82,14 @@ https://arxiv.org/pdf/1802.04240
 *Split delivery*: completing one customer’s order from different warehouses or on different dates. 
 *Markov Decision Process*: depends on Markov Property. framework to make decisions in uncertainty. decisions like what should be next action, is action good or bad, what happens after action? Represented by a tuple containing states (s) actions, transition probabilities, rewards and discount factor. 
 *Markov's Property*:future state depends only on the current state and action, not on past sequence of states that preceded it. Mathematically, the current state contains all information necessary to make an optimal decision
+*RNN*: neural network for problems with sequential data. 
+*Sequence to Sequence models*: Use two RNNs in most cases. one for encoding and one for decoding. input seq through encoder-> sequence of vectors. encoded info through decoder-> output sequence. 
 *Summary*: Used MDP, and RNN instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
 *long summary*: problem with pointer network is that it assumes static system. So they used Recurrent neural network decoder with attention mechanism. At each time step, the static element's embeddings ae fed into the RNN. Output of RNN decoder and dynamic embeddings are fed into attention mech. This gives feasible destinations for next decision point. 
-
+for 50-100 customers, As compared to OR Tools vRP engine (amongst the best os vrp solver acc this paper), Nazari's method showed shorter tours for 61% instances. 
+Observation: if multiple vehicles serve one node, their RL-based framework finds policies that outperform the solutions that
+require single deliveries. "We obtain this appealing property, known as the split delivery, without any
+hand engineering and no extra cost."
 Didnt undertsand this bit:
 		he proposed framework is appealing since we utilize a self-driven learning procedure that only
 		requires the reward calculation based on the generated outputs; as long as we can observe the reward
@@ -113,6 +118,7 @@ vecotr= embedding
 **Enhanced vehicle routing for medical waste management via hybrid deep reinforcement learning and optimization algorithms (Khallaf et al., 2025)**
 for transporting medical waste. So we ave strict volume and weight restrictions. 
 Traditional Deep RL is good to compute short distances. 
+
 
 gemini prompt:
 
