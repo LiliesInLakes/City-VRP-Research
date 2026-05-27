@@ -72,7 +72,7 @@ Agent observes env->chooses action->reviews feedback indicators->tweaks decision
 
 **WHAT IS SUBTOUR ELIMINATION? MATHS PART IN Z3, SIMMULATING ANNEALING vs VNS**
 **Similar problems**:
-permutation-based local search operators, perturbation mechanism (source : Variable Neighborhood Search for the Electric Vehicle Routing Problem
+permutation-based local search operators, perturbation mechanism (source : Variable Neighborhood Search for the Electric Vehicle Routing Problem, graph embedding structure and deep Q-learning (the one proposed by Dai et al Hanjun Dai, Elias B Khalil, Yuyu Zhang, Bistra Dilkina, and Le Song. Learning combinatorial optimization algorithms over graphs. Advances in Neural Information Processing Systems,2017. doesnt work for our case since some nodes like depot may be visited mutliple times.)
 In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE OR TOOLS, email routing also has split deliveryGOOGLE OR TOOLS :https://developers.google.com/optimization/routing/vrpPAPERS::
 
 **Reinforcement Learning for Solving the Vehicle Routing Problem (Nazari et al., 2018)**.
@@ -83,9 +83,10 @@ https://arxiv.org/pdf/1802.04240
 *Markov Decision Process*: depends on Markov Property. framework to make decisions in uncertainty. decisions like what should be next action, is action good or bad, what happens after action? Represented by a tuple containing states (s) actions, transition probabilities, rewards and discount factor. 
 *Markov's Property*:future state depends only on the current state and action, not on past sequence of states that preceded it. Mathematically, the current state contains all information necessary to make an optimal decision
 *RNN*: neural network for problems with sequential data. 
-*Sequence to Sequence models*: Use two RNNs in most cases. one for encoding and one for decoding. input seq through encoder-> sequence of vectors. encoded info through decoder-> output sequence. 
+*Sequence to Sequence models*: Use two RNNs in most cases. one for encoding and one for decoding. input seq through encoder-> sequence of vectors or one fixed length vecotr. encoded info through decoder-> output sequence. It handles inputs and outputs of variable lengths. built using rnns. In vanilla Seq2seq models, source sequence appears once in the input and entire output state is dependent on one vector which is the last hidden state of encoder RNN. In some papers like Bahdanau et al. ([3] in Nazari's paper), they have used the encoder and decorder RNNs with attention mech to increase information from input sequence. Attention enables use of relevant information in decoder steps for better output sequences. Useful in llms.
+*Pointer Network*: Proposed by Oriyal Vinyals et al. Model is inspired by seq2seq models. It is invariant to length of encoder sequence (???). So it can be used for combinatorial optimization problems since the output sequence length depends on source sequence. Vinyals used Pointer network in supervised fashion which gave good results in TSP but demarcates in our case. 
 *Summary*: Used MDP, and RNN instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
-*long summary*: problem with pointer network is that it assumes static system. So they used Recurrent neural network decoder with attention mechanism. At each time step, the static element's embeddings ae fed into the RNN. Output of RNN decoder and dynamic embeddings are fed into attention mech. This gives feasible destinations for next decision point. 
+*long summary*: problem with pointer network is that it assumes static system. So they used Recurrent neural network decoder with attention mechanism. At each time step, the static element's embeddings ae fed into the RNN. Output of RNN decoder and dynamic embeddings are fed into attention mech. This gives feasible destinations for next decision point. Used special attentio mech for policy representation. 
 for 50-100 customers, As compared to OR Tools vRP engine (amongst the best os vrp solver acc this paper), Nazari's method showed shorter tours for 61% instances. 
 Observation: if multiple vehicles serve one node, their RL-based framework finds policies that outperform the solutions that
 require single deliveries. "We obtain this appealing property, known as the split delivery, without any
@@ -103,18 +104,7 @@ Didnt undertsand this bit:
 		not require an explicit distance matrix, and only one feed-forward pass of the network will update the
 		routes based on the new data.
 	and this
-		In the vanilla Sequence-to-Sequence architecture [30], the source sequence appears only once in the
-		encoder and the entire output sequence is generated based on one vector (i.e., the last hidden state
-		of the encoder RNN). Other extensions, for example Bahdanau et al. [3], illustrate that the source
-		information can be used more wisely to increase the amount of information during the decoding
-		steps. In addition to the encoder and decoder networks, they employ another neural network, namely
-		an attention mechanism that attends to the entire encoder RNN states. This mechanism allows the
-		decoder to focus on the important locations of the source sequence and use the relevant information
-		during decoding steps for producing “better” output sequences. Recently, the concept of attention has
-		been a popular research idea due to its capability to align different objects, e.g., in computer vision
-		[6, 37, 38, 18] and neural machine translation [3, 19, 24]. In this study, we also employ a special
-		attention structure for policy representation. See Section 3.3 for a detailed discussion of the attention
-		mechanism.
+		
 		Neural Combinatorial Optimization Over the last several years, multiple methods have been
 		developed to tackle combinatorial optimization problems by using recent advances in artificial
 		intelligence. The first attempt was proposed by Vinyals et al. [32], who introduce the concept of
