@@ -103,27 +103,7 @@ Didnt undertsand this bit:
 		often impractical, especially if the problem size is large. In contrast, our proposed framework does
 		not require an explicit distance matrix, and only one feed-forward pass of the network will update the
 		routes based on the new data.
-	and this
-		
-		Neural Combinatorial Optimization Over the last several years, multiple methods have been
-		developed to tackle combinatorial optimization problems by using recent advances in artificial
-		intelligence. The first attempt was proposed by Vinyals et al. [32], who introduce the concept of
-		a Pointer Network, a model originally inspired by sequence-to-sequence models. Because it is
-		invariant to the length of the encoder sequence, the Pointer Network enables the model to apply to
-		combinatorial optimization problems, where the output sequence length is determined by the source
-		sequence. They use the Pointer Network architecture in a supervised fashion to find near-optimal
-		Traveling Salesman Problem (TSP) tours from ground truth optimal (or heuristic) solutions. This
-		dependence on supervision prohibits the Pointer Network from finding better solutions than the ones
-		provided during the training.
-		Closest to our approach, Bello et al. [4] address this issue by developing a neural combinatorial
-		optimization framework that uses RL to optimize a policy modeled by a Pointer Network. Using
-		several classical combinatorial optimization problems such as TSP and the knapsack problem, they
-		show the effectiveness and generality of their architecture.
-		On a related topic, Dai et al. [11] solve optimization problems over graphs using a graph embedding
-		structure [10] and a deep Q-learning (DQN) algorithm [25]. Even though VRP can be represented by
-		a graph with weighted nodes and edges, their proposed model does not directly apply since in VRP, a
-		particular node (e.g. the depot) might be visited multiple times.
-
+	
 *Pointer Network*: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention). 
 *Combinatorial Optimization Problems*-finding the best possible solution from a finite or countable set of discrete options.
 
