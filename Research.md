@@ -70,9 +70,8 @@ Agent observes env->chooses action->reviews feedback indicators->tweaks decision
 *GVRP*: battery capacity and battery consumption rate but unlimited cargo. 
 *VNS*: it is a framework that escapes local solutions and finds global minima.
 
-**WHAT IS SUBTOUR ELIMINATION? MATHS PART IN Z3, SIMMULATING ANNEALING vs VNS**
 **Similar problems**:
-permutation-based local search operators, perturbation mechanism (source : Variable Neighborhood Search for the Electric Vehicle Routing Problem, graph embedding structure and deep Q-learning (the one proposed by Dai et al Hanjun Dai, Elias B Khalil, Yuyu Zhang, Bistra Dilkina, and Le Song. Learning combinatorial optimization algorithms over graphs. Advances in Neural Information Processing Systems,2017. doesnt work for our case since some nodes like depot may be visited mutliple times.)
+
 In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE OR TOOLS, email routing also has split deliveryGOOGLE OR TOOLS :https://developers.google.com/optimization/routing/vrpPAPERS::
 
 **Reinforcement Learning for Solving the Vehicle Routing Problem (Nazari et al., 2018)**.
