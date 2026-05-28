@@ -83,13 +83,19 @@ https://arxiv.org/pdf/1802.04240
 *Markov's Property*:future state depends only on the current state and action, not on past sequence of states that preceded it. Mathematically, the current state contains all information necessary to make an optimal decision
 *RNN*: neural network for problems with sequential data. 
 *Sequence to Sequence models*: Use two RNNs in most cases. one for encoding and one for decoding. input seq through encoder-> sequence of vectors or one fixed length vecotr. encoded info through decoder-> output sequence. It handles inputs and outputs of variable lengths. built using rnns. In vanilla Seq2seq models, source sequence appears once in the input and entire output state is dependent on one vector which is the last hidden state of encoder RNN. In some papers like Bahdanau et al. ([3] in Nazari's paper), they have used the encoder and decorder RNNs with attention mech to increase information from input sequence. Attention enables use of relevant information in decoder steps for better output sequences. Useful in llms.
-*Pointer Network*: Proposed by Oriyal Vinyals et al. Model is inspired by seq2seq models. It is invariant to length of encoder sequence (???). So it can be used for combinatorial optimization problems since the output sequence length depends on source sequence. Vinyals used Pointer network in supervised fashion which gave good results in TSP but demarcates in our case. 
-*Summary*: Used MDP, and RNN instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. 
+*Pointer Network*: Proposed by Oriyal Vinyals et al. Model is inspired by seq2seq models. It is invariant to length of encoder sequence (???). So it can be used for combinatorial optimization problems since the output sequence length depends on source sequence. Vinyals used Pointer network in supervised fashion which gave good results in TSP but demarcates in our case. Modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention). 
+*Combinatorial Optimization Problems*-finding the best possible solution from a finite or countable set of discrete options.
+*Stochastic policy*: decision rule in RL. instead of selecting a single action, it gives probability distribution for actions depending on the state.
+*state transition function*: mathematical formula that tells how the system changes its state due to some input, action or time.
+*affine function*: mathematical function that represents linear tranformation after translation. ![alt text](image.png)
+*Summary*: Used MDP, and RNN instead of doing sequence by sequence( feeding the entire map after any change) they feed the static variables once- where to deliver, and keep updating the dynamic variables. After a play’s req is fulfilled, it is masked. By maths. RL by rewards for shorter routes and punish for more fuel or distance. This model can handle combinatorial optimization problems in both a more classical static setting as well as in dynamically changing ones. 
 *long summary*: problem with pointer network is that it assumes static system. So they used Recurrent neural network decoder with attention mechanism. At each time step, the static element's embeddings ae fed into the RNN. Output of RNN decoder and dynamic embeddings are fed into attention mech. This gives feasible destinations for next decision point. Used special attentio mech for policy representation. 
 for 50-100 customers, As compared to OR Tools vRP engine (amongst the best os vrp solver acc this paper), Nazari's method showed shorter tours for 61% instances. 
 Observation: if multiple vehicles serve one node, their RL-based framework finds policies that outperform the solutions that
 require single deliveries. "We obtain this appealing property, known as the split delivery, without any
 hand engineering and no extra cost."
+*Model portion summary*: X .= {xi,i= 1,···,M} are the inputs.{xit. = (si,dit),t= 0,1,···} represents each input. Here si is static element and d is dynamic elements. xit can be thought of as a vector. t is time. terminating condition is that there is no more demand to satisfy. output sequence length may vary wrt input sequence length due to vehicle going back to depot for refills. dynamic elements are because of invironment or decoding procedure. Yt: decoded sequence upto time t. pi is the stochastic policy used to generate Y. pi * is optimal policy that will give probabilty 1 for the optimal solution (it is 100% sure and not acheived. it is the goal). probability of next output given set of outputs till now, input and time is calculated using attention mechanism. Using softmax on g which is an affine function acting on the state of decoder at given time and input sequence. ht summarises the information of prviously decoded steps. 
+
 Didnt undertsand this bit:
 		he proposed framework is appealing since we utilize a self-driven learning procedure that only
 		requires the reward calculation based on the generated outputs; as long as we can observe the reward
@@ -103,9 +109,6 @@ Didnt undertsand this bit:
 		not require an explicit distance matrix, and only one feed-forward pass of the network will update the
 		routes based on the new data.
 	
-*Pointer Network*: modified Seq2seq where output constraints change with every input. It uses attention mech. It takes input seq and converts it into vectors one by one. It has a personal pointer to keep track of where it is(attention). 
-*Combinatorial Optimization Problems*-finding the best possible solution from a finite or countable set of discrete options.
-
 
 **Source for Attention info**: https://www.geeksforgeeks.org/artificial-intelligence/ml-attention-mechanism/ https://www.youtube.com/watch?v=eMlx5fFNoYc
 Attention: Allows model to focus on more important data by assigning different weights to different elements.  Used in models like Transofrmers and BERT. Helps understand context. 
