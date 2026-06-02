@@ -123,6 +123,12 @@ for transporting medical waste. So we ave strict volume and weight restrictions.
 Traditional Deep RL is good to compute short distances. 
 
 
+**A Unified Knowledge Embedded Reinforcement Learning-based Framework for Generalized Capacitated Vehicle Routing Problems (Wen Wang et al, 2026)**
+*knowledge-embedded framework*: merging domain knowledge with ml.
+*Route-First Cluster-Second heuristics*: divides problem into two subproblems: route-first and clusters-second
+*Summary*: divide 
+
+
 gemini prompt:
 
 
