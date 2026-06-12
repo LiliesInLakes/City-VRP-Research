@@ -126,7 +126,8 @@ Traditional Deep RL is good to compute short distances.
 **A Unified Knowledge Embedded Reinforcement Learning-based Framework for Generalized Capacitated Vehicle Routing Problems (Wen Wang et al, 2026)**
 *knowledge-embedded framework*: merging domain knowledge with ml.
 *Route-First Cluster-Second heuristics*: divides problem into two subproblems: route-first and clusters-second
-*Summary*: divide 
+*short Summary*: look at the constraints. They are different from ours. Ai only creates a global sequence of all customer nodes. Then dynamic programming algorithm looks at the constraints and finds routes for a vehicle to follow. DP solves through recursion. the minimum cost found by DP is fed to the rl as a reward
+
 ### Combinatorial Optimization & NP-Hardness
 
 A **combinatorial optimization** problem involves finding an optimal object from a finite, yet massive, set of possibilities (e.g., finding the shortest path among trillions of choices).
