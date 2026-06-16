@@ -128,6 +128,8 @@ Traditional Deep RL is good to compute short distances.
 *Route-First Cluster-Second heuristics*: divides problem into two subproblems: route-first and clusters-second
 *short Summary*: look at the constraints. They are different from ours. Ai only creates a global sequence of all customer nodes. Then dynamic programming algorithm looks at the constraints and finds routes for a vehicle to follow. DP solves through recursion. the minimum cost found by DP is fed to the rl as a reward
 
+
+*Long Summanry*: The RL component focuses on the route-first stage, where the objective is to generate a sequence that visits all customer nodes exactly once, resulting in a permutation of customer indices
 ### Combinatorial Optimization & NP-Hardness
 
 A **combinatorial optimization** problem involves finding an optimal object from a finite, yet massive, set of possibilities (e.g., finding the shortest path among trillions of choices).
