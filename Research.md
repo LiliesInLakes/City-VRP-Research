@@ -70,6 +70,20 @@ Agent observes env->chooses action->reviews feedback indicators->tweaks decision
 *GVRP*: battery capacity and battery consumption rate but unlimited cargo. 
 *VNS*: it is a framework that escapes local solutions and finds global minima.
 
+CONSTRAINTS!!!!!!!!!!
+	1. All vehicles will start and end at out depot
+	2. Customer node must be visited only once by only one vehicle
+	3. Vehicles start fully charged
+	4. Battery cant be negative. If battery is insufficient to reach next customer, it must be fully charged first.
+	5. Capacity constraint
+	6. Vehicles leave charging stations fully charged. 
+	7. Charging stations can be visited multiple times.
+AIMS!!!!!!!!
+	1. Minimize delta b/w max and min route distance.
+	2. Minimize max route distance
+	3. Load balancing
+	4. minimize total distance. 
+
 **Similar problems**:
 
 In local: 2511.09570v1.pdf)CAN TRY AND SEE COMPUTER NETWROKING, INTERNET, GOOGLE OR TOOLS, email routing also has split deliveryGOOGLE OR TOOLS :https://developers.google.com/optimization/routing/vrpPAPERS::
@@ -129,7 +143,27 @@ Traditional Deep RL is good to compute short distances.
 *short Summary*: look at the constraints. They are different from ours. Ai only creates a global sequence of all customer nodes. Then dynamic programming algorithm looks at the constraints and finds routes for a vehicle to follow. DP solves through recursion. the minimum cost found by DP is fed to the rl as a reward
 
 
-*Long Summanry*: The RL component focuses on the route-first stage, where the objective is to generate a sequence that visits all customer nodes exactly once, resulting in a permutation of customer indices
+*Long Summanry*: The RL component focuses on the route-first stage, where the objective is to generate a sequence that visits all customer nodes exactly once, resulting in a permutation of customer indices. 
+
+general cvrp: vo is depot, edge has non negative cost. Node is assigned 2D coordinate and euclidean distance is cost. 
+			All vehicles have capacity Q.
+			customer has non zero demand qi< equal to Q
+			Dmeand must be satisfied by one vehicle
+			Vehicle starts and returns to depot. 
+			Total demand of customers cant exceed capacity
+
+Wang's cvrp: each customer is visited exactly once
+			the total demand on each route does not exceed vehicle capacity
+			Additional demands are followed:
+				Return to depot is not compulsory
+				Customers may require pickup or delivery (backhaul)
+				Distance limits (travel distance of each route cant exceed a predefined threshold)
+				Time window(customer must be served within a time interval)
+				AIM: Minimize total cost over all vehicle routes. 
+
+
+
+GEMINI!!!
 ### Combinatorial Optimization & NP-Hardness
 
 A **combinatorial optimization** problem involves finding an optimal object from a finite, yet massive, set of possibilities (e.g., finding the shortest path among trillions of choices).
