@@ -161,8 +161,8 @@ Wang's cvrp: each customer is visited exactly once
 				Time window(customer must be served within a time interval)
 				AIM: Minimize total cost over all vehicle routes. 
 
-
-
+RL Framework: selects one customer node at a time, and action at at step t based on context ct, (at belongs to Vt)
+		Aim of rl framework:maximize the expected reward over all possible construction sequences.
 GEMINI!!!
 ### Combinatorial Optimization & NP-Hardness
 
