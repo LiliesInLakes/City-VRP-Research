@@ -139,6 +139,8 @@ Traditional Deep RL is good to compute short distances.
 
 **A Unified Knowledge Embedded Reinforcement Learning-based Framework for Generalized Capacitated Vehicle Routing Problems (Wen Wang et al, 2026)**
 *knowledge-embedded framework*: merging domain knowledge with ml.
+*Latent embedding space*: mathematical multi dimensional env where abstract cocpets or data are mapped by translating into vectors.
+*learnable linear layers*:building blocks of neural networks.  
 *Route-First Cluster-Second heuristics*: divides problem into two subproblems: route-first and clusters-second
 *short Summary*: look at the constraints. They are different from ours. Ai only creates a global sequence of all customer nodes. Then dynamic programming algorithm looks at the constraints and finds routes for a vehicle to follow. DP solves through recursion. the minimum cost found by DP is fed to the rl as a reward
 
@@ -164,6 +166,7 @@ Wang's cvrp: each customer is visited exactly once
 RL Framework: selects one customer node at a time, and action at at step t based on context ct, (at belongs to Vt)
 		Aim of rl framework:maximize the expected reward over all possible construction sequences.
 		state 
+		Encoder: The encoder maps the raw node features into a latent embedding space. node depicts ith customer by xi, yi, qi(cost), ri(start time), si(service duration), di(deadline for node) (r^6). Depot is depicted by  xo, yo, O, B, L, TW, l (R^7).
 Dynamic Problem Solver: minimum total cost to serve first i nodes is the minimum of (mimimum total cost to serve first j nodes + cost of serving j+1 nodes to i nodes as a single vehicle route. )(section 4.3). If there is no single vehicle rpoute possible from j+1 to i then c bar = positive infinity. 
 
 
