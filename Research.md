@@ -142,6 +142,10 @@ Traditional Deep RL is good to compute short distances.
 *Latent embedding space*: mathematical multi dimensional env where abstract cocpets or data are mapped by translating into vectors.
 *learnable linear layers*:building blocks of neural networks.  
 *Route-First Cluster-Second heuristics*: divides problem into two subproblems: route-first and clusters-second
+*MLP*: Multi layer perceptron, converts mixed raw data to and converts them to standard list of numbers also called as embeddings. 
+*Routefinder Transformer Blocks*: This is a network structure that lets the locations "talk" to one another. Through *Multi-Head Self-Attention* (MHA), every single customer looks at every other customer's location and demand. This allows the model to map out spatial relationships, identifying which nodes are close neighbors or clustered together.  
+*Graph-level Embedding (g)*: The encoder averages all the final customer profiles together to create a single summary vector. This gives the AI a big-picture overview of the entire map layout before it starts driving.  
+PDF
 *short Summary*: look at the constraints. They are different from ours. Ai only creates a global sequence of all customer nodes. Then dynamic programming algorithm looks at the constraints and finds routes for a vehicle to follow. DP solves through recursion. the minimum cost found by DP is fed to the rl as a reward
 
 
