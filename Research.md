@@ -26,7 +26,10 @@ Smaller datasets with optimal results hai toh we can use them for penalty and re
 
 
 MY NOTES:::
-
+*Sigmoid function*: maps values to 0 and 1. 1/(1+e^x)
+*ReLu*: positive values are unchanges, negative become 0
+*Policy gradient*: method in RL to optimize policy. Useful in continuous action spaces or complex tasks. Usually Value based methods that change state are used (This is not that). 
+*rollout/episode*: using policy to predict trajectory
 *Traditional Rl*: the strategy is stored in a lookup table (q table). Works well when state and actions are limited
 *Deep rl*- instead of lookup table, deep neural network is used. Instead of looking up an 		exact state in a table, the agent passes the massive state into a neural network.
 	The neural network acts as a non-linear function approximator, mapping that high-	dimensional state to a predicted reward or action probability.
