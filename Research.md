@@ -37,9 +37,9 @@ MY NOTES:::
 *Rl*- computers learn through trial and error. Model interacts with world. Less rigid than supervised cuz doesn’t need data. But more expensive
 *Supervised learning*- computers learn from human generated examples.
 
-*Agent*- decision maker living in environment.
+*Agent*- decision maker living in environment. 
 *State*- info about environmental or agent or both
-Agent executes actions which will give rewards.
+Agent executes actions which will give rewards. it also observes the environment
 State passed through policy to decide action.
 Rl used a lot in games, stock, llms to solve maths, 
 **Methods on how the agent will learn**::
