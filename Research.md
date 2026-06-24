@@ -28,6 +28,9 @@ Smaller datasets with optimal results hai toh we can use them for penalty and re
 MY NOTES:::
 *Q learning*: has q value-> tells about expected reward is certain action is taken in certain state.
 				q table: lookup table where q values are stored
+							Rows = different situations (states) the agent can encounter
+							Columns = different actions the agent can take
+							Values = how good that action is in that situation (expected future reward)
 				formula to update the q values. alpha is learning rate: Determines to what extent newly acquired information overrides old information (ranges from 0 to 1).
 				γ (Discount Factor): Determines the importance of future rewards (ranges from 0 to 1). A factor close to 0 makes the agent focus on immediate rewards, while a factor close to 1 makes it consider long-term rewards.
 				max_{a} Q(S', a): The maximum expected reward for the best action available in the next state (S').
