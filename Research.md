@@ -36,6 +36,7 @@ MY NOTES:::
 				γ (Discount Factor): Determines the importance of future rewards (ranges from 0 to 1). A factor close to 0 makes the agent focus on immediate rewards, while a factor close to 1 makes it consider long-term rewards.
 				max_{a} Q(S', a): The maximum expected reward for the best action available in the next state (S').
 				𝑄(𝑆,𝐴)←𝑄(𝑆,𝐴)+𝛼[𝑅+𝛾max𝑎𝑄(𝑆′,𝑎)−𝑄(𝑆,𝐴)]
+*DQNA*: Deep neural networks +q learning
 *Sigmoid function*: maps values to 0 and 1. 1/(1+e^x)
 *ReLu*: positive values are unchanges, negative become 0
 *Policy gradient*: method in RL to optimize policy. Useful in continuous action spaces or complex tasks. Usually Value based methods that change state are used (This is not that). 
