@@ -86,18 +86,19 @@ Agent observes env->chooses action->reviews feedback indicators->tweaks decision
 *VNS*: it is a framework that escapes local solutions and finds global minima.
 
 CONSTRAINTS!!!!!!!!!!
-	1. All vehicles will start and end at out depot
-	2. Customer node must be visited only once by only one vehicle
+->	1. All vehicles will start and end at out depot
+->	2. Customer node must be visited only once by only one vehicle
 	3. Vehicles start fully charged
 	4. Battery cant be negative. If battery is insufficient to reach next customer, it must be fully charged first.
-	5. Capacity constraint
+->	5. Capacity constraint
 	6. Vehicles leave charging stations fully charged. 
 	7. Charging stations can be visited multiple times.
+->	8. we arent solving in real time. we have static demands
 AIMS!!!!!!!!
 	1. Minimize delta b/w max and min route distance.
 	2. Minimize max route distance
 	3. Load balancing
-	4. minimize total distance. 
+->	4. minimize total distance. !!!
 
 **Similar problems**:
 
