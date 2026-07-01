@@ -192,6 +192,12 @@ RL Framework: selects one customer node at a time, and action at at step t based
 Dynamic Problem Solver: minimum total cost to serve first i nodes is the minimum of (mimimum total cost to serve first j nodes + cost of serving j+1 nodes to i nodes as a single vehicle route.)(section 4.3). If there is no single vehicle rpoute possible from j+1 to i then c bar = positive infinity. 
 ![alt text](wangDynamicAlgo.png)
 
+**Routefinder**
+	they add depot whenever vehicle capacity is exhausted. 
+
+
+Things to try: let the model exploit the capacity and then add negative rewards for tht.
+
 GEMINI!!!
 ### Combinatorial Optimization & NP-Hardness
 
