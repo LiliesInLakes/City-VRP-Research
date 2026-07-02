@@ -12,7 +12,10 @@ for t in range(0, total_cust):
         load= load+ q[ai]
         if load>Q or prec :
             break
-        cost= cost+ cur_cost
+        cost= cost+ cost_next_from_now
+        #p[i] = min(p[i], p[t] + cost + c_{a_i, 0})
+        min_total_cost_firstI[i]= min(min_total_cost_firstI[i], min_total_cost_firstI[t]+cost+ cost_now_to_depot)
+
         
 
 
