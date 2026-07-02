@@ -192,6 +192,153 @@ RL Framework: selects one customer node at a time, and action at at step t based
 Dynamic Problem Solver: minimum total cost to serve first i nodes is the minimum of (mimimum total cost to serve first j nodes + cost of serving j+1 nodes to i nodes as a single vehicle route.)(section 4.3). If there is no single vehicle rpoute possible from j+1 to i then c bar = positive infinity. 
 ![alt text](wangDynamicAlgo.png)
 
+------------------------------Dynamic ALgo for wang's paper explanation!!!!!
+Initialize p[0] = 0, and p[i] = +∞ for all i = 1 to n
+ 
+**What it means:** You allocate an array `p` of size $n + 1$ (where $n$ is the total number of customers).
+
+`p[i]` represents the *minimum total cost* required to fully serve the first $i$ customers in your sequence.
+
+**Logic:** The cost to serve 0 customers is `0`. Every other position is initialized to infinity ($+\infty$) because you haven't calculated any valid routes yet.
+
+
+for t = 0 to n - 1 do
+ 
+**What it means:** The variable `t` represents the index of a customer *after which* a brand-new vehicle route will start.
+
+
+* For example, if $t=0$, you are looking at paths starting from the very first customer. If $t=3$, you assume that the first 3 customers have already been optimally served (with a cost stored in `p[3]`), and you are testing a new vehicle route that begins at customer index 4.
+
+
+
+---
+
+### 🧼 The Sub-Route Reset (Line 3)
+
+```text
+Initialize load_out = 0, load_in = 0, t_now = 0, cost = 0
+
+```
+
+* 
+**What it means:** Every time you move your pointer `t` to check a new starting boundary, you reset the state of the *current vehicle*.
+
+
+* You clear out its accumulated outbound delivery load, its inbound pickup load, its running route clock, and the individual route travel cost back to zero.
+
+
+
+---
+
+### 🔄 The Inner Loop: Extending the Route (Line 4)
+
+```text
+for i = t + 1 to n do
+
+```
+
+* 
+**What it means:** You are checking what happens if a single vehicle drives out and tries to serve a continuous block of customers from index `t + 1` all the way up to index `i`.
+
+
+
+---
+
+### 📦 Step A: Demand & Precedence Checks (Lines 5 - 7)
+
+```text
+load_out = load_out + max(q_ai, 0)
+load_in = load_in + max(-q_ai, 0)
+if load_out > Q or load_in > Q or precedence violated then break
+
+```
+
+* 
+**What it means:** You add the current customer's demand to your running vehicle load variables. If a customer node has positive demand ($q_{a_i}$), it increases your outbound delivery load (`load_out`). If it has negative demand, it increases your inbound pickup load (`load_in`).
+
+
+* 
+**The Break Point:** If `load_out` or `load_in` exceeds the vehicle capacity $Q$, this route is physically impossible. If it's a Backhaul variant and you violate delivery/pickup sequencing rules, it's also impossible.
+
+
+* Because adding *more* customers will only make the load heavier, you **`break`** out of the inner loop entirely and advance the outer loop.
+
+
+
+---
+
+### 🗺️ Step B: Distance & Time Checks (Lines 8 - 17)
+
+```text
+cost = cost + c_{a_{i-1}, a_i}
+if TW active then
+    t_now = max(t_now, r_ai) + s_ai
+    if t_now > d_ai then break
+if L active and cost > limit then break
+
+```
+
+* 
+**What it means:** You calculate the distance from the previous customer $a_{i-1}$ to the current customer $a_i$ and add it to your running `cost` accumulator. *(Note: For the very first customer where $i = t+1$, the "previous node" is treated as the depot $v_0$)*.
+
+
+* 
+**Time Windows (`TW`):** If time constraints are turned on, your vehicle arrives at the node. If it arrives earlier than the customer's start window ($r_{a_i}$), it must wait. Then it spends time serving them ($s_{a_i}$). If this running clock `t_now` busts past the deadline ($d_{a_i}$), you **`break`**.
+
+
+* 
+**Distance Limit (`L`):** If distance limits are on and your current accumulated track length exceeds the maximum threshold, you **`break`**.
+
+
+
+---
+
+### 🏁 Step C: The Dynamic Programming Update (Lines 18 - 22)
+
+If you made it past all the `break` guards, it means the sequence from `t + 1` to `i` is a perfectly legal, valid route for a single vehicle. Now you update your master tracking array `p`:
+
+```text
+if O active then
+    p[i] = min(p[i], p[t] + cost)
+else
+    p[i] = min(p[i], p[t] + cost + c_{a_i, 0})
+
+```
+
+* 
+**Open Routes (`O`):** If it is an Open VRP variant, vehicles don't need to drive back to the depot. The cost of this leg is just the cost of driving to customer $a_i$.
+
+
+* 
+**Standard Closed Routes:** If vehicles *must* return to the depot, you have to temporarily add the distance from the final customer $a_i$ back to the depot ($c_{a_i, 0}$).
+
+
+* 
+**The Math (`min`):** You look at the current value sitting in `p[i]`. You compare it against:
+
+
+
+$$\text{Alternative Cost} = \text{Optimal cost of serving everything up to } t \text{ (stored in } p[t]\text{)} + \text{Cost of this new segment}$$
+
+
+If this new alternative is cheaper, you overwrite `p[i]` with it.
+
+
+
+---
+
+### 📤 The Return Value (Line 26)
+
+```text
+return p[n]
+
+```
+
+Once both loops execute fully, `p[n]` will hold the mathematically absolute lowest possible routing cost for the entire sequence. This single scalar number is what you invert to become your Reinforcement Learning reward.
+
+-------------------------------------end of wang's dynamic algo
+
+
 **Routefinder**
 	they add depot whenever vehicle capacity is exhausted. 
 

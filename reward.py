@@ -9,5 +9,10 @@ for t in range(0, total_cust):
     load= 0
     cost=0
     for i in range(t+1, total_cust+1):
+        load= load+ q[ai]
+        if load>Q or prec :
+            break
+        cost= cost+ cur_cost
+        
 
 
