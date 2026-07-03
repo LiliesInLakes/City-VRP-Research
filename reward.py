@@ -27,8 +27,9 @@ for t in range(0, total_cust-1):
         else:
             cost= cost+ costbydist(coordinates[seq[i]], coordinates[seq[i-1]])
         #p[i] = min(p[i], p[t] + cost + c_{a_i, 0})
-        min_total_cost_firstI[seq[i]]= min(min_total_cost_firstI[seq[i]], min_total_cost_firstI[t]+cost+ costbydist(coordinates[0], coordinates[seq[i]]))
+        min_total_cost_firstI[i]= min(min_total_cost_firstI[i], min_total_cost_firstI[t]+cost+ costbydist(coordinates[0], coordinates[seq[i]]))
 
         
 print(min_total_cost_firstI)
+# print(f"-------------------{min_total_cost_firstI[20]}")
 
