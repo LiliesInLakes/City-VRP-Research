@@ -188,7 +188,7 @@ RL Framework: selects one customer node at a time, and action at at step t based
 		Aim of rl framework:maximize the expected reward over all possible construction sequences.
 		state 
 		Encoder: The encoder maps the raw node features into a latent embedding space. node depicts ith customer by xi, yi, qi(cost), ri(start time), si(service duration), di(deadline for node) (r^6). Depot is depicted by  xo, yo, O, B, L, TW, l (R^7).
-
+		![alt text](image-1.png)
 Dynamic Problem Solver: minimum total cost to serve first i nodes is the minimum of (mimimum total cost to serve first j nodes + cost of serving j+1 nodes to i nodes as a single vehicle route.)(section 4.3). If there is no single vehicle rpoute possible from j+1 to i then c bar = positive infinity. 
 ![alt text](wangDynamicAlgo.png)
 
