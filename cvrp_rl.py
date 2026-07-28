@@ -90,7 +90,7 @@ demand_norm = demand / Q
 def edge_dist(i, j):
     """Euclidean distance between raw coordinates of node i and node j."""
     a, b = coords[i], coords[j]
-    return torch.norm(a - b).item()
+    return torch.norm(a - b).item() #calcs euclidean distance bw a and b (torch.norm) and gives python float (.item)
 
 
 def tour_length(tour):
@@ -105,13 +105,13 @@ def reward_fn(tour):
 
 def split_into_routes(tour):
     """Cosmetic helper: break the single 0...0 sequence into per-vehicle routes."""
-    routes, cur = [], [0]
-    for node in tour[1:]:
+    routes, cur = [], [0] #cur holds single vehicle route, routes holds all the vehicle routes
+    for node in tour[1:]: #1 se cuz first is depot
         cur.append(node)
         if node == 0:
             routes.append(cur)
             cur = [0]
-    if len(cur) > 1:
+    if len(cur) > 1: #if tour doesnt end with zero and some values are left in cur, we still need to add them to routes
         cur.append(0)
         routes.append(cur)
     return routes
