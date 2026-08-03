@@ -47,7 +47,7 @@ MY NOTES:::
 	The neural network acts as a non-linear function approximator, mapping that high-	dimensional state to a predicted reward or action probability.
 *Rl*- computers learn through trial and error. Model interacts with world. Less rigid than supervised cuz doesn’t need data. But more expensive
 *Supervised learning*- computers learn from human generated examples.
-
+*Loss Function*- 
 *Agent*- decision maker living in environment. 
 *State*- info about environmental or agent or both
 Agent executes actions which will give rewards. it also observes the environment
