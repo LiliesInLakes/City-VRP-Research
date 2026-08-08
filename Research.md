@@ -26,6 +26,7 @@ Smaller datasets with optimal results hai toh we can use them for penalty and re
 
 
 MY NOTES:::
+*Gradient Clipping*: Prevents instability caused by exploding gradients. When backprop prduces large gradients, it caps or rescales them before updating model weights. Prevent NaN values and wild jumps in parameter updates
 *Sequential Model*: linear stack of layers. linear means output one one layer is input of the other. Each layer has exactly one input and output tensor. use if building simple, standard feedforward neural networks (like a Multilayer Perceptron) or basic Convolutional Neural Networks (CNNs).
 *Q learning*: has q value-> tells about expected reward is certain action is taken in certain state.
 				q table: lookup table where q values are stored
